@@ -1,0 +1,3 @@
+# Cargo checks this out with LF for whoever builds with it. A clone gets the same bytes.
+* text=auto eol=lf
+*.ttf binary

@@ -1,0 +1,25 @@
+# Local instructions and working notes
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+AGENTS.local.md
+.core-dev/
+.claude/
+.agents/
+.codex/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Build output
+target/
+*.log
+*.pdb
+
+# Editor and system state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,12 +1,13 @@
 [package]
 name = "xvc-base"
-version = "0.1.0"
-edition = "2024"
-rust-version = "1.96"
-license = "Apache-2.0"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
 description = "What a desktop program for other people's files needs below its window: files are replaced and recycled without losing any."
-authors = ["Asztra Systems"]
-publish = false
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
 
 [features]
 # For tests and automated windows: a fence around a folder that may be thrown away, with a
@@ -35,5 +36,5 @@ windows-core = "0.62"
 [dev-dependencies]
 tempfile = "3"
 
-[lints.rust]
-unsafe_code = "deny"
+[lints]
+workspace = true

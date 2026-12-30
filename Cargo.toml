@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/xvc-base", "crates/xvc-core"]
+
+# Both have one version, and a program takes both from one revision.
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "Apache-2.0"
+authors = ["Asztra Systems"]
+repository = "https://github.com/Asztra-Systems/XVC-Core"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+# Text layout and rendering are slow without optimization. A program that uses these crates
+# has its own profiles, and none of this is seen there.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
