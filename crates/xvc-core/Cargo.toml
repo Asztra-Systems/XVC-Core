@@ -11,7 +11,7 @@ publish.workspace = true
 
 [dependencies]
 # One pinned revision. Every program on this crate names the same one.
-floem = { git = "https://github.com/lapce/floem", rev = "80b5d76166c93e3a486020848437409f23d5d038" }
+floem = { git = "https://github.com/lapce/floem", rev = "6ef53e458ca0b6ed0a61076997990be137fcb2d1" }
 
 [target.'cfg(windows)'.dependencies]
 # Asks whether OpenGL can draw the window. Floem draws with it already.

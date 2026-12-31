@@ -121,3 +121,42 @@ pub fn scoped(stack: Stack) -> Stack {
     stack.view_id().set_scope(Scope::current());
     stack
 }
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use floem::headless::HeadlessHarness;
+    use floem::kurbo::{Point, Rect};
+
+    use super::*;
+
+    #[test]
+    fn a_tip_is_seen_whole_at_the_edges_of_the_window() {
+        let view = |_| {
+            let button = |x: f64, y: f64| {
+                let button = Empty::new().style(|s| s.size(28.0, 28.0));
+                tip(button, || "What this button does, and its keys (Ctrl+Shift+E)")
+                    .style(move |s| s.absolute().inset_left(x).inset_top(y))
+            };
+            Stack::new()
+                .children((button(572.0, 0.0), button(572.0, 372.0), button(0.0, 200.0)))
+                .style(|s| s.size_full())
+        };
+        let mut window = HeadlessHarness::open(view, (600.0, 400.0));
+        let root = window.root_id();
+        for at in [Point::new(590.0, 14.0), Point::new(590.0, 390.0), Point::new(4.0, 210.0)] {
+            window.pointer_move(at.x, at.y);
+            window.advance_clock(Duration::from_millis(700));
+            window.settle().unwrap();
+            assert!(root.children().len() > 1, "{at:?} has a tip");
+            let place = root.children().last().unwrap().visual_rect_no_clip();
+            assert!(place.width() > 200.0 && place.height() < 40.0, "{at:?}: {place:?} is on one line");
+            assert!(Rect::new(0.0, 0.0, 600.0, 400.0).contains_rect(place), "{at:?}: {place:?}");
+            assert!(!place.contains(at), "{at:?}: {place:?} covers what is pointed at");
+            window.pointer_move(300.0, 120.0);
+            window.settle().unwrap();
+            assert_eq!(root.children().len(), 1, "{at:?}: it is gone again");
+        }
+    }
+}

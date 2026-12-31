@@ -487,10 +487,10 @@ fn whatever_ends_the_hold_of_a_tab_gives_the_keyboard_back() {
     assert!(test.window.is_focused(keyboard) && !test.dock().cancel(), "nothing is held");
     let ends: [fn(&mut Test<Labels>); 4] = [
         |test| assert!(test.dock().cancel()),
-        |test| _ = test.window.dispatch_event(Event::Window(WindowEvent::FocusLost)),
+        |test| test.window.dispatch_event(Event::Window(WindowEvent::FocusLost)),
         |test| test.dock().tab_view(1).unwrap().release_pointer_capture(PointerId::PRIMARY),
         // Where nothing can go.
-        |test| _ = test.window.pointer_up(-20.0, 300.0),
+        |test| test.window.pointer_up(-20.0, 300.0),
     ];
     for (count, end) in ends.iter().enumerate() {
         test.pull(1, side);
@@ -514,7 +514,7 @@ fn whatever_ends_the_hold_of_a_divider_gives_the_keyboard_back() {
     test.click(test.side(1, None));
     let keyboard = test.host.body_of(1).view;
     let ends: [fn(&mut Test<Labels>); 2] = [
-        |test| _ = test.window.dispatch_event(Event::Window(WindowEvent::FocusLost)),
+        |test| test.window.dispatch_event(Event::Window(WindowEvent::FocusLost)),
         // It goes with one of the groups beside it.
         |test| test.dock().remove(&[2]),
     ];

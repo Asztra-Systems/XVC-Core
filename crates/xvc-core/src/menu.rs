@@ -38,6 +38,7 @@ pub fn menu(
         }
     };
     Timer::next_frame(begin);
+    let places = rows.clone();
     Stack::vertical()
         .children(parts)
         .on_event(listener::KeyDown, move |cx, pressed| {
@@ -57,8 +58,9 @@ pub fn menu(
             EventPropagation::Stop
         })
         .on_event_stop(listener::PointerDown, move |cx, _| {
-            // One between the rows would leave none of them the keyboard.
-            if cx.window_state.focused_view().is_none() {
+            // One between the rows leaves none of them the keyboard. Floem moves it after this.
+            let hit = cx.hit_path.iter().flat_map(|path| path.iter());
+            if !hit.map(|part| part.owning_id()).any(|view| places.contains(&view)) {
                 begin();
             }
         })

@@ -70,7 +70,7 @@ pub fn grip(
         .on_event_cont(listener::PointerLeave, move |_, _| hovered.set(false))
         .on_event(listener::KeyDown, move |_, pressed| {
             let step = match pressed.event.key {
-                // Floem tells every view of a key with one of these.
+                // With one of these it is meant for the program.
                 _ if !pressed.event.modifiers.is_empty() => return EventPropagation::Continue,
                 Key::Named(NamedKey::ArrowLeft) if is_row => Vec2::new(-STEP, 0.0),
                 Key::Named(NamedKey::ArrowRight) if is_row => Vec2::new(STEP, 0.0),
@@ -204,7 +204,7 @@ mod tests {
     #[test]
     fn a_grip_is_let_go_of_when_the_window_loses_the_focus() {
         let mut test = Test::new(true);
-        let leave = |test: &mut Test| _ = test.window.dispatch_event(Event::Window(WindowEvent::FocusLost));
+        let leave = |test: &mut Test| test.window.dispatch_event(Event::Window(WindowEvent::FocusLost));
         leave(&mut test);
         assert_eq!(test.let_go.get(), 0, "nothing is held");
         test.window.pointer_down(100.0, 30.0);

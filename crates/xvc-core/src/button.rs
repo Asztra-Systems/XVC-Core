@@ -11,8 +11,7 @@ use crate::look::focus_ring;
 use crate::palette::palette;
 
 /// A button that Enter and the space bar press once, when they come up, and only where they went down.
-/// Floem clicks whatever has the keyboard by then, and again and again while the key is held. That can be
-/// a question that the same key has just brought up, which would have its answer before it was read.
+/// Otherwise a question that the same key has just brought up could have its answer before it was read.
 /// What is added to the button hears of no other click.
 pub fn press_button() -> Button {
     let is_pressed = Rc::new(Cell::new(false));
@@ -20,7 +19,6 @@ pub fn press_button() -> Button {
     Button::new()
         .on_event_with_config(listener::KeyDown, EventCallbackConfig { phases: Phases::TARGET }, move |cx, key| {
             let is_ours = matches!(key.event.code, Code::Enter | Code::NumpadEnter | Code::Space);
-            // Some keys are offered to every view when nobody wanted them.
             if is_ours && !key.event.repeat && cx.window_state.is_focused(cx.target) {
                 pressed.set(true);
             }
